@@ -353,30 +353,40 @@ app.set("trust proxy", 1);
 
 app.use(
   helmet({
+    // Temporary HTTP diagnostic configuration
+    hsts: false,
+
     contentSecurityPolicy: {
       directives: {
         ...helmet.contentSecurityPolicy.getDefaultDirectives(),
+
         "script-src": [
           "'self'",
           "'unsafe-inline'",
           "https://cdnjs.cloudflare.com",
           "https://cdn.jsdelivr.net",
         ],
+
         "font-src": [
           "'self'",
           "https://fonts.gstatic.com",
           "https://cdnjs.cloudflare.com",
         ],
+
         "style-src": [
           "'self'",
           "'unsafe-inline'",
           "https://fonts.googleapis.com",
           "https://cdnjs.cloudflare.com",
         ],
+
         "img-src": ["'self'", "data:"],
         "connect-src": ["'self'"],
+
+        "upgrade-insecure-requests": null,
       },
     },
+
     crossOriginEmbedderPolicy: false,
   })
 );
